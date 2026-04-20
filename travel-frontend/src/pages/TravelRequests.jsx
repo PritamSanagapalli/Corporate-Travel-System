@@ -6,7 +6,7 @@ import {
 import { StatusBadge, Modal, EmptyState, formatCurrency, formatDate } from '../components/UI';
 
 const TRAVEL_TYPES   = ['DOMESTIC', 'INTERNATIONAL'];
-const PURPOSES       = ['BUSINESS', 'CONFERENCE', 'TRAINING', 'CLIENT_MEETING', 'SITE_VISIT', 'OTHER'];
+const PURPOSES       = ['CLIENT_MEETING', 'CONFERENCE', 'TRAINING', 'INTERNAL_MEETING'];
 
 export default function TravelRequests() {
   const { user, isRole } = useAuth();
@@ -19,7 +19,7 @@ export default function TravelRequests() {
   const [showDetail, setShowDetail] = useState(null);
   const [submitting, setSubmitting] = useState(false);
   const [form, setForm] = useState({
-    employeeId: user?.userId, travelType: 'DOMESTIC', purpose: 'BUSINESS',
+    employeeId: user?.userId, travelType: 'DOMESTIC', purpose: 'CLIENT_MEETING',
     fromDate: '', toDate: '', fromCity: '', toCity: '', estimatedCost: ''
   });
 
@@ -47,7 +47,7 @@ export default function TravelRequests() {
     try {
       await createTravelRequest({ ...form, estimatedCost: parseFloat(form.estimatedCost) });
       setShowCreate(false);
-      setForm({ employeeId: user?.userId, travelType: 'DOMESTIC', purpose: 'BUSINESS', fromDate: '', toDate: '', fromCity: '', toCity: '', estimatedCost: '' });
+      setForm({ employeeId: user?.userId, travelType: 'DOMESTIC', purpose: 'CLIENT_MEETING', fromDate: '', toDate: '', fromCity: '', toCity: '', estimatedCost: '' });
       fetchRequests();
     } catch (err) {
       alert(err.response?.data?.message ?? 'Failed to create request');
